@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Аня — С Днём Рождения</title>
+<style>
+  :root{
+    --bg1:#0f1024;
+    --bg2:#1b1f3a;
+    --accent:#ff69b4;
+    --accent2:#7cf2ff;
+    --card:#0e0f1aee;
+    --text:#f4f7ff;
+    --muted:#b7c0d8;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    color:var(--text);
+    background: radial-gradient(1000px 800px at 10% 10%, #1a1742 0%, transparent 60%),
+                radial-gradient(1000px 800px at 90% 90%, #11274a 0%, transparent 60%),
+                linear-gradient(120deg,var(--bg1),var(--bg2));
+    overflow-x:hidden;
+  }
+  /* floating stars */
+  .stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .stars span{
+    position:absolute;
+    width:3px;height:3px;border-radius:50%;
+    background:linear-gradient(180deg,var(--accent2),#ffffff);
+    opacity:.8;
+    box-shadow:0 0 8px #7cf2ff;
+    animation: float 12s linear infinite;
+  }
+  @keyframes float{
+    from{transform:translateY(110vh) scale(1)}
+    to{transform:translateY(-10vh) scale(1.2)}
+  }
+  /* create many stars with different positions */
+  /* generated quickly via nth-child */
+  .stars span:nth-child(odd){filter:hue-rotate(30deg);opacity:.6}
+  /* We'll place 50 stars */
+  /* Positions */
+  %STARS%
+  main{position:relative;z-index:1;min-height:100%;display:grid;place-items:center;padding:28px}
+  .card{
+    width:min(820px,95vw);
+    background:var(--card);
+    backdrop-filter: blur(10px);
+    border:1px solid #2a2e55;
+    border-radius:18px;
+    padding:28px 26px 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.04);
+  }
+  h1{
+    margin:0 0 6px;
+    font-weight:800; letter-spacing:.5px;
+    font-size: clamp(26px, 4vw, 42px);
+    background:linear-gradient(90deg,#ff9bd4 0%, #ffd88a 50%, #7cf2ff 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .subtitle{
+    color:var(--muted); margin:0 0 18px; font-size:clamp(14px, 2.2vw, 18px)
+  }
+  p{line-height:1.6;margin:12px 0}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  button, a.btn{
+    border:1px solid #334;
+    background:linear-gradient(180deg,#1d2142,#12142a);
+    color:var(--text);
+    padding:10px 16px;border-radius:12px;cursor:pointer;
+    font-weight:600; letter-spacing:.2px;
+    transition:.25s transform, .25s box-shadow;
+    text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+  }
+  button:hover, a.btn:hover{transform:translateY(-2px); box-shadow:0 10px 26px rgba(0,0,0,.35)}
+  .secret{margin-top:14px;display:none}
+  .secret.show{display:block;animation:reveal .5s ease}
+  @keyframes reveal{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+
+  /* candle */
+  .candle{
+    position:relative; width:8px; height:48px; margin:16px auto 6px; background:#ffe0a6; border-radius:4px;
+    box-shadow:0 0 0 1px rgba(0,0,0,.12) inset;
+  }
+  .flame{
+    position:absolute; left:50%; transform:translateX(-50%);
+    width:14px;height:22px;border-radius:50% 50% 50% 50%;
+    background:radial-gradient(ellipse at center, #fff1b8 0%, #ffc66b 40%, #ff7b54 70%, rgba(255,123,84,0) 75%);
+    top:-18px; filter:blur(.2px);
+    animation: flicker .12s infinite alternate;
+    box-shadow: 0 0 18px 6px rgba(255,198,107,.6), 0 0 24px 14px rgba(255,123,84,.25);
+  }
+  @keyframes flicker{from{transform:translateX(-50%) scale(1)} to{transform:translateX(-50%) scale(1.06) translateY(-1px)}}
+
+  footer{margin-top:14px; opacity:.8; font-size:12px; text-align:center; color:#aab0cf}
+</style>
+</head>
+<body>
+<div class="stars">
+  %STARS_HTML%
+</div>
+<main>
+  <section class="card">
+    <h1>Аня, с днём рождения!</h1>
+    <p class="subtitle">Пусть этот год будет про свет, спокойствие и людей, рядом с которыми можно быть собой.</p>
+    <div class="candle"><div class="flame"></div></div>
+    <p>Ты — человек, который умеет быть бурей, когда нужно, и тихой луной, когда важно. 
+    Ты прячешь боль за улыбкой, но всё равно светишь тем, кто рядом.</p>
+    <p>Желаю тебе находить моменты, когда не надо быть сильной — можно просто быть счастливой. 
+    Пусть рядом будут те, кто видит тебя настоящую: хрупкую, смелую, смешную, глубокую.</p>
+    <div class="btns">
+      <button id="open">Открыть пожелание</button>
+      <a class="btn" href="#" id="wish">Задуть свечу 💨</a>
+    </div>
+    <div class="secret" id="secret">
+      <p><strong>Маленький секрет:</strong> даже когда кажется, что ты одна — есть люди, для которых ты всегда важна. 
+      И один из них сейчас улыбается и шепчет: «пусть у тебя всё получится».</p>
+    </div>
+    <footer>Создано для Ани • Винь</footer>
+  </section>
+</main>
+<script>
+  // populate stars positions
+  // (Already generated via placeholders)
+  const openBtn = document.getElementById('open');
+  const secret = document.getElementById('secret');
+  openBtn?.addEventListener('click', () => secret.classList.toggle('show'));
+
+  // Blow the candle (fade flame)
+  const wishBtn = document.getElementById('wish');
+  const flame = document.querySelector('.flame');
+  wishBtn?.addEventListener('click', (e)=>{
+    e.preventDefault();
+    if(!flame) return;
+    flame.style.transition='opacity .8s ease';
+    flame.style.opacity='0';
+    setTimeout(()=>{
+      wishBtn.textContent='Желание загадано ✨';
+    },850);
+  });
+</script>
+</body>
+</html>
